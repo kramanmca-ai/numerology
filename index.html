@@ -109,6 +109,8 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .stat small{color:var(--mute);font-size:14px}
 .stat b{display:block;font-family:Catamaran,sans-serif;font-size:46px;color:var(--gold);line-height:1.1}
 .stat em{font-style:normal;color:var(--mute);font-size:14px}
+@media(max-width:600px){.big{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.stat{padding:10px 8px;border-radius:12px}.stat small{font-size:13px}.stat b{font-size:32px!important}.stat b[style]{font-size:17px!important;padding:8px 0 4px}.stat em{font-size:12px;line-height:1.4;display:block}}
+
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
 .card h2{font-size:24px;color:var(--gold);margin-bottom:8px}
 .card h3{font-size:19px;margin:14px 0 6px}
