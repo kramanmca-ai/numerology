@@ -1,0 +1,17 @@
+{
+  "name": "சேதுராமன் எண் கணிதம்",
+  "short_name": "எண் கணிதம்",
+  "description": "பிறந்த தேதி, பெயர், எண் 1–108 பலன்கள் — பண்டிட் சேதுராமன் முறை",
+  "lang": "ta",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14213d",
+  "theme_color": "#14213d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
