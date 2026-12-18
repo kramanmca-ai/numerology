@@ -135,6 +135,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .fact>small,.fact>summary,.stat small,.mp th,label{font-weight:700!important;color:var(--ink)!important}
 .hp{display:grid;gap:6px;margin-top:4px}.hpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hpr .chips{margin:0}.hpl{font-size:13px;font-weight:700;color:var(--mute);min-width:88px}.hpl.he{color:var(--bad)}.hpt{font-size:15px}.chip.m{color:var(--mid)}
 .bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary{font-size:22px!important}.pv[open]>summary{margin-bottom:8px}
+.pv p:not(.hint),.vd p,.pv .ft{font-size:15px!important;line-height:1.6!important}.pv>p,.vd>p{margin:0 0 6px}
 .fam{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.fam h3{margin-top:0;color:var(--gold)}.chip small{font-size:12px;opacity:.75}.fam .chip{white-space:nowrap}.fact .chip small{display:inline}.fam .facts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .book{background:var(--hl);border-left:4px solid var(--acc)}.book h2{color:var(--ink)}.book p{font-size:17px;line-height:1.9;margin:0}.book p+p{margin-top:12px}
 footer{color:var(--mute);font-size:14px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:20px}
@@ -277,7 +278,7 @@ function showDob(v){
   <div class="stat"><small>பிறந்த தேதி</small><b style="font-size:30px">${d}·${m}·${y}</b><em>அதிர்ஷ்ட நாள்: ${p.day.split(',')[0]}</em></div></div>
  ${bd(d,`${d}-ம் தேதி பிறந்தவர்களுக்கு: பண்டிட் சேதுராமன் பலன்`)}
  <details class="card more fl pv" open><summary>பிறவி எண் ${bn}: ${p.pl}</summary><p>${p.tr}</p><p>${p.pr}</p>${facts(p)}${fam(bn)}</details>
- <div class="card"><h2>விதி எண் ${dn}: ${q.pl}</h2><p>விதி எண் வாழ்க்கை செல்லும் திசையைக் காட்டும். ${q.pr}</p>
+ <div class="card vd"><h2>விதி எண் ${dn}: ${q.pl}</h2><p>விதி எண் வாழ்க்கை செல்லும் திசையைக் காட்டும். ${q.pr}</p>
   <h3>கூட்டு எண் ${ds} <span class="tag ${cr[0]}">${rateTxt[cr[0]]}</span></h3><p>${S[ds]||cr[1]}</p></div>
  <div class="card"><h2>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</h2><p>பிறவி எண் ${bn}-க்கு ஒத்துப்போகும் சாதகமான பெயர் எண்கள். பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
 }
