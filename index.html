@@ -134,8 +134,9 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;font-size:14px;color:var(--mute)}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s;flex:none}.more[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}.more.fl>summary{font-family:Catamaran,"Noto Sans Tamil",sans-serif;font-weight:800;font-size:19px;color:var(--gold)}.more .stx{margin-top:6px}
 .fact>small,.fact>summary,.stat small,.mp th,label{font-weight:700!important;color:var(--ink)!important}
 .hp{display:grid;gap:6px;margin-top:4px}.hpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hpr .chips{margin:0}.hpl{font-size:13px;font-weight:700;color:var(--mute);min-width:88px}.hpl.he{color:var(--bad)}.hpt{font-size:15px}.chip.m{color:var(--mid)}
-.bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary,.vd>summary{font-size:22px!important}.pv[open]>summary,.vd[open]>summary{margin-bottom:8px}
+.bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary,.vd>summary{font-size:18px!important}.pv[open]>summary,.vd[open]>summary{margin-bottom:8px}
 .pv p:not(.hint),.vd p,.pv .ft{font-size:15px!important;line-height:1.6!important}.pv>p,.vd>p{margin:0 0 6px}
+.nm h2{font-size:18px}.nm>p{font-size:14px;line-height:1.5;margin:0 0 10px}
 .fam{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.fam h3{margin-top:0;color:var(--gold)}.chip small{font-size:12px;opacity:.75}.fam .chip{white-space:nowrap}.fact .chip small{display:inline}.fam .facts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .book{background:var(--hl);border-left:4px solid var(--acc)}.book h2{color:var(--ink)}.book p{font-size:17px;line-height:1.9;margin:0}.book p+p{margin-top:12px}
 footer{color:var(--mute);font-size:14px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:20px}
@@ -280,7 +281,7 @@ function showDob(v){
  <details class="card more fl pv" open><summary>பிறவி எண் ${bn}: ${p.pl}</summary><p>${p.tr}</p><p>${p.pr}</p>${facts(p)}${fam(bn)}</details>
  <details class="card more fl vd" open><summary>விதி எண் ${dn}: ${q.pl}</summary><p>விதி எண் வாழ்க்கை செல்லும் திசையைக் காட்டும். ${q.pr}</p>
   <h3>கூட்டு எண் ${ds} <span class="tag ${cr[0]}">${rateTxt[cr[0]]}</span></h3><p>${S[ds]||cr[1]}</p></details>
- <div class="card"><h2>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</h2><p>பிறவி எண் ${bn}-க்கு ஒத்துப்போகும் சாதகமான பெயர் எண்கள். பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
+ <div class="card nm"><h2>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</h2><p>பிறவி எண் ${bn}-க்கு ஒத்துப்போகும் சாதகமான பெயர் எண்கள். பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
 }
 
 function showNum(n,how=''){
