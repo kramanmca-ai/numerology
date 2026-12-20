@@ -136,7 +136,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .hp{display:grid;gap:6px;margin-top:4px}.hpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hpr .chips{margin:0}.hpl{font-size:13px;font-weight:700;color:var(--mute);min-width:88px}.hpl.he{color:var(--bad)}.hpt{font-size:15px}.chip.m{color:var(--mid)}
 .bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary,.vd>summary{font-size:18px!important}.pv[open]>summary,.vd[open]>summary{margin-bottom:8px}
 .pv p:not(.hint),.vd p,.pv .ft{font-size:15px!important;line-height:1.6!important}.pv>p,.vd>p{margin:0 0 6px}
-.nm h2{font-size:18px}.nm>p{font-size:14px;line-height:1.5;margin:0 0 10px}
+.nm>summary{font-size:18px!important}.nm[open]>summary{margin-bottom:6px}.nm>p{font-size:14px;line-height:1.5;margin:0 0 10px}
 .jc{font-size:14px;line-height:1.5;margin:6px 0 0}.jc b{color:var(--gold)}
 .sub2{display:block;margin-top:8px}.tot{font-size:13px!important;line-height:1.5!important;color:var(--mute);margin:6px 0 0}.bz>summary{font-size:18px!important}.bz[open]>summary{margin-bottom:6px}.bz h3.sub{font-size:16px;margin:12px 0 4px;color:var(--gold)}.bz .stx{font-size:15px!important;line-height:1.6!important;margin:0 0 6px}
 .fam{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.fam h3{margin-top:0;color:var(--gold)}.chip small{font-size:12px;opacity:.75}.fam .chip{white-space:nowrap}.fact .chip small{display:inline}.fam .facts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
@@ -296,7 +296,7 @@ function showDob(v){
  ${biz(bn)}
  <details class="card more fl vd"><summary>விதி எண் ${dn}: ${q.pl}</summary><p>விதி எண் வாழ்க்கை செல்லும் திசையைக் காட்டும். ${q.pr}</p>
   <h3>கூட்டு எண் ${ds} <span class="tag ${cr[0]}">${rateTxt[cr[0]]}</span></h3><p>${S[ds]||cr[1]}</p></details>
- <div class="card nm"><h2>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</h2><p>பிறவி எண் ${bn}-க்கு அதிர்ஷ்ட எண்கள் <b>${okr.join(', ')}</b> (அதிர்ஷ்ட / சாதகமான தேதிகளின்படி). இந்த எண்கள் வரும், நூலில் சாதகமானவை என்று உள்ள பெயர் எண்கள் கீழே. பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
+ <details class="card more fl nm"><summary>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</summary><p>பிறவி எண் ${bn}-க்கு அதிர்ஷ்ட எண்கள் <b>${okr.join(', ')}</b> (அதிர்ஷ்ட / சாதகமான தேதிகளின்படி). இந்த எண்கள் வரும், நூலில் சாதகமானவை என்று உள்ள பெயர் எண்கள் கீழே. பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></details>`;
 }
 
 function showNum(n,how=''){

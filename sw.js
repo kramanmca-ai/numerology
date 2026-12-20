@@ -1,6 +1,6 @@
 // Offline support: keeps the app and its fonts on the phone after the first visit.
 // Change VERSION whenever you upload a new index.html so phones pick up the update.
-const VERSION = 'numerology-v15';
+const VERSION = 'numerology-v16';
 const CORE = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
