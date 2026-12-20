@@ -126,7 +126,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--fld);margin-left:8px;vertical-align:middle}
 .tag.G{color:var(--good)}.tag.C{color:var(--bad)}.tag.M{color:var(--mid)}
 .names{display:flex;flex-wrap:wrap;gap:6px}
-.names button{background:var(--fld);color:var(--good);border:0;border-radius:8px;padding:6px 10px;min-height:40px;cursor:pointer}
+.names button{background:var(--fld);color:var(--good);font-weight:600;min-width:44px;border:0;border-radius:8px;padding:6px 10px;min-height:40px;cursor:pointer}
 .fact.wide{grid-column:1/-1}.stn{display:block;font-weight:600;color:var(--gold);margin:2px 0 4px}.stx{margin:0;font-size:15px;line-height:1.8}
 .fam h3.sub{font-size:17px;color:var(--ink);margin:16px 0 8px}.mp{width:100%;border-collapse:collapse;background:var(--fld);border-radius:10px;overflow:hidden}.mp th,.mp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.mp th{font-size:14px;color:var(--mute);font-weight:600}.mp td:first-child{white-space:nowrap}.mp td small{color:var(--mute)}.mp .chip{background:var(--bg2)}.mp .cat{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff}.cP .cat{background:var(--good)}.cG .cat{background:light-dark(#4f9d6b,#3f8a5a)}.cB .cat{background:var(--mid)}.cA .cat{background:var(--bad)}.mp .ft{font-size:15px;line-height:1.7;margin-top:6px;min-width:260px}.mp .na{color:var(--mute)}.cA td:first-child b,.cB td:first-child b{color:var(--bad)}
 @media(max-width:600px){.mp thead{display:none}.mp tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.mp td{display:block;border:0;padding:4px 12px}.mp .ft{min-width:0}.mp td:last-child::before{content:'திருமண தேதி & கூட்டுத்தொகை';display:block;font-size:13px;color:var(--mute);margin-bottom:4px}}
@@ -139,6 +139,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .nm>summary{font-size:18px!important}.nm[open]>summary{margin-bottom:6px}.nm>p{font-size:14px;line-height:1.5;margin:0 0 10px}
 .jc{font-size:14px;line-height:1.5;margin:6px 0 0}.jc b{color:var(--gold)}
 .sub2{display:block;margin-top:8px}.tot{font-size:13px!important;line-height:1.5!important;color:var(--mute);margin:6px 0 0}.bz>summary{font-size:18px!important}.bz[open]>summary{margin-bottom:6px}.bz h3.sub{font-size:16px;margin:12px 0 4px;color:var(--gold)}.bz .stx{font-size:15px!important;line-height:1.6!important;margin:0 0 6px}
+.names button.M{color:var(--mid)}
 .fam{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.fam h3{margin-top:0;color:var(--gold)}.chip small{font-size:12px;opacity:.75}.fam .chip{white-space:nowrap}.fact .chip small{display:inline}.fam .facts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .book{background:var(--hl);border-left:4px solid var(--acc)}.book h2{color:var(--ink)}.book p{font-size:17px;line-height:1.9;margin:0}.book p+p{margin-top:12px}
 footer{color:var(--mute);font-size:14px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:20px}
@@ -286,7 +287,7 @@ function showDob(v){
  const [y,m,d]=v.split('-').map(Number);if(!d)return;
  const bn=red(d),ds=(String(d)+m+y).split('').reduce((a,b)=>a+ +b,0),dn=red(ds),p=P[bn],q=P[dn],cr=read(ds);
  const okr=okRoots(bn),ok=new Set(okr);
- const names=[];for(let i=10;i<=108;i++)if(read(i)[0]==='G'&&ok.has(red(i)))names.push(i);
+ const names=[];for(let i=1;i<=108;i++){const r=read(i)[0];if(r!=='C'&&ok.has(red(i)))names.push([i,r])}
  out.innerHTML=`<div class="big">
   <div class="stat"><small>பிறவி எண்</small><b>${bn}</b><em>${p.pl}</em></div>
   <div class="stat"><small>விதி எண்</small><b>${dn}</b><em>${ds} → ${dn} · ${q.pl}</em></div>
@@ -296,7 +297,7 @@ function showDob(v){
  ${biz(bn)}
  <details class="card more fl vd"><summary>விதி எண் ${dn}: ${q.pl}</summary><p>விதி எண் வாழ்க்கை செல்லும் திசையைக் காட்டும். ${q.pr}</p>
   <h3>கூட்டு எண் ${ds} <span class="tag ${cr[0]}">${rateTxt[cr[0]]}</span></h3><p>${S[ds]||cr[1]}</p></details>
- <details class="card more fl nm"><summary>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</summary><p>பிறவி எண் ${bn}-க்கு அதிர்ஷ்ட எண்கள் <b>${okr.join(', ')}</b> (அதிர்ஷ்ட / சாதகமான தேதிகளின்படி). இந்த எண்கள் வரும், நூலில் சாதகமானவை என்று உள்ள பெயர் எண்கள் கீழே. பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div></details>`;
+ <details class="card more fl nm"><summary>உங்களுக்குப் பொருந்தும் பெயர் எண்கள்</summary><p>பிறவி எண் ${bn}-க்கு அதிர்ஷ்ட எண்கள் <b>${okr.join(', ')}</b> (அதிர்ஷ்ட / சாதகமான தேதிகளின்படி). 1 முதல் 108 வரை இந்த எண்கள் வரும் பெயர் எண்கள் கீழே: <span style="color:var(--good)">பச்சை = சாதகமானது</span>, <span style="color:var(--mid)">மஞ்சள் = கலப்பான பலன்</span>. "கவனம் தேவை" எண்கள் விடப்பட்டுள்ளன. பலன் பார்க்க ஒன்றைத் தொடவும்.</p><div class="names">${names.map(([n,r])=>`<button data-n="${n}" class="${r}">${n}</button>`).join('')}</div></details>`;
 }
 
 function showNum(n,how=''){
