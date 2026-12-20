@@ -134,7 +134,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;font-size:14px;color:var(--mute)}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s;flex:none}.more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}.more.fl>summary{font-family:Catamaran,"Noto Sans Tamil",sans-serif;font-weight:800;font-size:19px;color:var(--gold)}.more .stx{margin-top:6px}
 .fact>small,.fact>summary,.stat small,.mp th,label{font-weight:700!important;color:var(--ink)!important}
 .hp{display:grid;gap:6px;margin-top:4px}.hpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hpr .chips{margin:0}.hpl{font-size:13px;font-weight:700;color:var(--mute);min-width:88px}.hpl.he{color:var(--bad)}.hpt{font-size:15px}.chip.m{color:var(--mid)}
-.bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary,.vd>summary{font-size:18px!important}.pv[open]>summary,.vd[open]>summary{margin-bottom:8px}
+.bk2>summary{color:var(--ink)!important;font-size:18px!important}.bk2 p{font-size:15px!important;line-height:1.6!important}.bk2 p+p{margin-top:6px!important}.bk2[open] summary{margin-bottom:6px}.pv>summary,.vd>summary,.ml>summary{font-size:18px!important}.ml[open]>summary{margin-bottom:8px}.ml>p{font-size:15px;line-height:1.6;margin:0 0 6px}.pv[open]>summary,.vd[open]>summary{margin-bottom:8px}
 .pv p:not(.hint),.vd p,.pv .ft{font-size:15px!important;line-height:1.6!important}.pv>p,.vd>p{margin:0 0 6px}
 .nm>summary{font-size:18px!important}.nm[open]>summary{margin-bottom:6px}.nm>p{font-size:14px;line-height:1.5;margin:0 0 10px}
 .jc{font-size:14px;line-height:1.5;margin:6px 0 0}.jc b{color:var(--gold)}
@@ -307,9 +307,9 @@ function showNum(n,how=''){
  out.innerHTML=`<div class="big"><div class="stat"><small>எண்</small><b>${n}</b><em>மூல எண் ${root} · ${p.pl}</em></div>
   <div class="stat"><small>பொதுப் பலன்</small><b style="font-size:30px;color:var(--${r[0]==='G'?'good':r[0]==='C'?'bad':'mid'})">${rateTxt[r[0]]}</b><em>பெயர் அல்லது தொழில் பெயருக்கு</em></div></div>
  ${how?`<div class="card">${how}</div>`:''}${book(n)}${how?'':bd(n,`${n}-ம் தேதி பிறந்தவர்களுக்கு (பிறந்த தேதி பலன்)`)}
- <div class="card">${S[n]?'':`<h2>எண் ${n} பலன்<span class="tag ${r[0]}">${rateTxt[r[0]]}</span></h2>${note}<p>${r[1]}</p><p class="hint">இந்த எண்ணுக்கு சேதுராமன் நூலின் பலன் இன்னும் சேர்க்கப்படவில்லை.</p>`}
- <h3>மூல எண் ${root}: ${p.pl}</h3><p>${p.tr}</p>${facts(p)}
- <p class="hint">${(()=>{const bs=[1,2,3,4,5,6,7,8,9].filter(b=>okRoots(b).includes(root));return bs.length?`பிறவி எண் ${bs.join(', ')} உள்ளவர்களுக்கு இந்த எண் பொருந்தும்.`:''})()}</p></div>${biz(root)}`;
+ ${S[n]?'':`<div class="card"><h2>எண் ${n} பலன்<span class="tag ${r[0]}">${rateTxt[r[0]]}</span></h2>${note}<p>${r[1]}</p><p class="hint">இந்த எண்ணுக்கு சேதுராமன் நூலின் பலன் இன்னும் சேர்க்கப்படவில்லை.</p></div>`}
+ <details class="card more fl ml"><summary>மூல எண் ${root}: ${p.pl}</summary><p>${p.tr}</p>${facts(p)}
+ <p class="hint">${(()=>{const bs=[1,2,3,4,5,6,7,8,9].filter(b=>okRoots(b).includes(root));return bs.length?`பிறவி எண் ${bs.join(', ')} உள்ளவர்களுக்கு இந்த எண் பொருந்தும்.`:''})()}</p></details>${biz(root)}`;
 }
 
 function showName(raw){
