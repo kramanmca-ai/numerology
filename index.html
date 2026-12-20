@@ -262,10 +262,10 @@ const fam=n=>{const mp=MP[n],fl=FL[n]||{},wed={};
  parts.sort((a,b)=>(ord[(fl[a]||['G'])[0]]-ord[(fl[b]||['G'])[0]])||a-b);
  const rows=parts.map(x=>{const [c,t]=fl[x]||['G',''],w=wed[x];
   return `<tr class="${CAT[c][1]}"><td><b>${x}</b> <small>(${dts(x)})</small></td><td><span class="cat">${CAT[c][0]}</span>${t?`<div class="ft">${t}</div>`:''}</td><td>${w?`<div class="chips">${w.map(([d,t])=>`<span class="chip g">${d} &amp; ${t}</span>`).join('')}</div>`:'<span class="na">—</span>'}</td></tr>`}).join('');
- return `<div class="fam"><details class="more fl"><summary>குடும்ப வாழ்க்கை (பண்டிட் சேதுராமன்)</summary>${(FT[n]||[]).map(x=>`<p class="stx">${x}</p>`).join('')}</details>
+ return `<div class="fam"><details class="more fl"><summary>குடும்ப வாழ்க்கை (பண்டிட் சேதுராமன்)</summary>${(FT[n]||[]).map(x=>`<p class="stx">${x}</p>`).join('')}
  <h3 class="sub">வாழ்க்கைத் துணையின் எண், குடும்ப வாழ்க்கை &amp; திருமண தேதி</h3>
  <div class="scroll"><table class="mp"><thead><tr><th>துணையின் எண் (பிறந்த தேதிகள்)</th><th>பொருத்தம் &amp; குடும்ப வாழ்க்கை</th><th>திருமண தேதி &amp; கூட்டுத்தொகை</th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="hint">"4 &amp; 1" என்றால்: திருமணம் 4, 13, 22 அல்லது 31-ம் தேதியில் நடக்க வேண்டும்; அந்த முழுத் தேதியின் (தேதி + மாதம் + வருடம்) கூட்டுத்தொகை 1 ஆக வர வேண்டும். "—" என்றால் நூலில் திருமண தேதி தரப்படவில்லை.</p></div>`};
+ <p class="hint">"4 &amp; 1" என்றால்: திருமணம் 4, 13, 22 அல்லது 31-ம் தேதியில் நடக்க வேண்டும்; அந்த முழுத் தேதியின் (தேதி + மாதம் + வருடம்) கூட்டுத்தொகை 1 ஆக வர வேண்டும். "—" என்றால் நூலில் திருமண தேதி தரப்படவில்லை.</p></details></div>`};
 function facts(p){return `<div class="facts">
  <div class="fact"><small>அதிர்ஷ்ட தேதிகள்</small>${chips(p.dt.l,'g')}${p.dt.f?`<small class="sub2">சாதகமான தேதிகள்</small>${chips(p.dt.f,'g')}`:''}${p.dt.tg?`<p class="tot">தேதி + மாதம் + வருடம் கூட்டு <b>${p.dt.tg.join(' / ')}</b> வரும் நாட்களும் நன்மை</p>`:''}</div>
  <div class="fact"><small>முக்கிய தேதிகள்</small>${p.dt.m?chips(p.dt.m,'m'):'<p class="tot">அதிர்ஷ்ட தேதிகளே முக்கிய தேதிகள்</p>'}</div>
