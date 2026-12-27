@@ -64,7 +64,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .f{flex:1 1 220px}
 .go{background:var(--gold);color:light-dark(#fff,#0f1622);border:0;border-radius:10px;padding:0 22px;min-height:46px;font-weight:600;cursor:pointer}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
-#f-dob,#f-name,#f-num{flex-wrap:nowrap}#f-dob .f{flex:0 1 220px}#f-name .f,#f-num .f{flex:1 1 auto}.row .go{flex:none;white-space:nowrap;padding:0 16px}
+#f-dob,#f-name,#f-num{flex-wrap:nowrap}#f-dob .f{flex:0 1 220px}#f-name .f,#f-num .f{flex:1 1 auto}.row .go{flex:none;white-space:nowrap;padding:0 16px}.row .go.sm{padding:0 12px;min-width:60px}
 
 .g108{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:16px}
 .g108 button{min-height:44px;border:0;border-radius:8px;background:var(--fld);cursor:pointer;font-weight:600;font-size:15px}
@@ -91,7 +91,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
  <section class="panel" id="p-name" hidden>
   <form class="row" id="f-name">
    <div class="f"><label for="nm">பெயர் (ஆங்கில எழுத்துகளில்)</label><input id="nm" placeholder="உதா. Ramon K" autocomplete="off"></div>
-   <button class="go">பலன் காண்க</button>
+   <button class="go sm">பலன்</button>
   </form>
   <p class="hint">கல்தேய எழுத்து மதிப்புகள்: A1 B2 C3 D4 E5 F8 G3 H5 I1 J1 K2 L3 M4 N5 O7 P8 Q1 R2 S3 T4 U6 V6 W6 X5 Y1 Z7. இனிஷியலும் கூட்டப்படும்.</p>
  </section>
