@@ -102,6 +102,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
   </form>
   <div class="key"><span class="G">சாதகமானது</span><span class="M">கலப்பான பலன்</span><span class="C">கவனம் தேவை</span><span class="B">அடிக்கோடு: சேதுராமன் நூல் பலன் உள்ளது</span></div>
   <div class="g108" id="g108"></div>
+  <div class="bzn" id="bzn"><h3>வியாபாரம் / கடைக்குப் பொருத்தமான எண்கள்</h3><p class="hint">சேதுராமன் நூலின் பெயர் எண் பலன்களில் வியாபாரம், லாபம், பணம் பற்றிச் சாதகமாகச் சொல்லப்பட்டவை. எண்ணைத் தொட்டால் முழுப் பலன் வரும்.</p><div class="bzl" id="bzl"></div></div>
  </section>
 
 <style>
@@ -140,6 +141,7 @@ input{background:var(--fld);color:var(--ink);border:1px solid var(--line);border
 .jc{font-size:14px;line-height:1.5;margin:6px 0 0}.jc b{color:var(--gold)}
 .sub2{display:block;margin-top:8px}.tot{font-size:13px!important;line-height:1.5!important;color:var(--mute);margin:6px 0 0}.bz>summary{font-size:18px!important}.bz[open]>summary{margin-bottom:6px}.bz h3.sub{font-size:16px;margin:12px 0 4px;color:var(--gold)}.bz .stx{font-size:15px!important;line-height:1.6!important;margin:0 0 6px}
 .names button.M{color:var(--mid)}
+.bzn{margin-top:20px;padding-top:14px;border-top:2px solid var(--line)}.bzn h3{font-size:17px;color:var(--gold);margin:0}.bzl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-top:10px}.bzl button{display:flex;align-items:center;gap:10px;text-align:start;background:var(--fld);border:0;border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.4}.bzl b{flex:none;min-width:34px;font-size:18px;color:var(--good)}
 .fam{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.fam h3{margin-top:0;color:var(--gold)}.chip small{font-size:12px;opacity:.75}.fam .chip{white-space:nowrap}.fact .chip small{display:inline}.fam .facts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .book{background:var(--hl);border-left:4px solid var(--acc)}.book h2{color:var(--ink)}.book p{font-size:17px;line-height:1.9;margin:0}.book p+p{margin-top:12px}
 footer{color:var(--mute);font-size:14px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:20px}
@@ -235,6 +237,9 @@ $('planets').innerHTML=Object.keys(P).map(k=>`<button data-n="${k}" style="backg
 $('g108').innerHTML=Array.from({length:108},(_,i)=>i+1).map(n=>`<button data-n="${n}" class="${read(n)[0]}${S[n]?' bk':''}" aria-pressed="false">${n}</button>`).join('');
 
 function pick(n){tab('num');$('num').value=n;showNum(+n);out.scrollIntoView({behavior:'smooth',block:'start'})}
+const BZN=[[14, "வியாபாரத்திற்கு ஏற்றது; எல்லா வியாபாரமும் பலிக்கும்"], [15, "பொருளீட்டும் எல்லாத் தொழிலிலும் நிகரற்ற லாபம்"], [37, "வியாபாரத்திற்கு அதிர்ஷ்டக் கூட்டாளிகள் முதலுடன் வருவர்"], [38, "வியாபார விலாசத்திற்கு பிரபுக்கள் ஆதரவு"], [46, "எத்தொழிலிலும் சிகரத்தை அடையலாம்"], [47, "பண விஷயத்தில் அதிர்ஷ்டம்"], [50, "பணம் சம்பாதிப்பதில் வெற்றி"], [59, "பணம் சம்பாதிப்பதே குறி"], [69, "எத்தொழிலிலும் மன்னராக விளங்கலாம்"], [72, "வியாபாரிகள் கவனிக்க வேண்டிய எண்; பணம் வந்துகொண்டே இருக்கும்"], [77, "ஜனவசியம் லாபம் தரும்"], [91, "படகு, கப்பல் வியாபாரத்தில் பெரும் செல்வம்"], [92, "பொன், பொருள், பூமி லாபம்"], [93, "பல தொழில்களிலும் லாபம்"], [95, "நூதனப் பொருள் வியாபாரத்தில் லாபம்"], [100, "பணம் நிறைய இருக்கும்"]];
+$('bzl').innerHTML=BZN.map(([n,t])=>`<button data-n="${n}"><b>${n}</b><span>${t}</span></button>`).join('');
+$('bzl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)});
 $('planets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)});
 $('g108').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)});
 out.addEventListener('click',e=>{const b=e.target.closest('.names button');if(b)pick(b.dataset.n)});
